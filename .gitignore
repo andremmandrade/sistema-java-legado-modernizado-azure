@@ -1,0 +1,13 @@
+# Build outputs
+/build/
+/dist/
+
+# NetBeans private settings
+/nbproject/private/
+
+# Local credentials and machine-specific config
+/pass.txt
+
+# OS artifacts
+.DS_Store
+Thumbs.db
