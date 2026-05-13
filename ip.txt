@@ -1,1 +1,1 @@
-jdbc:postgresql://192.168.1.5:5432/DB_OTA
+jdbc:postgresql://pg-bysbr-demo-modern-ready.postgres.database.azure.com:5432/DB_OTA?sslmode=require
