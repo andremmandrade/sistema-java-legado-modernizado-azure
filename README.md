@@ -129,6 +129,34 @@ Observações:
 
 ---
 
+## Segregação da UI (Swing -> React)
+
+A camada de interface foi segregada para um frontend web dedicado em `frontend/`, desacoplado do código Swing.
+
+### Objetivo
+
+- Permitir migração incremental das telas sem bloquear evolução do backend.
+- Trocar acesso direto a DAO por consumo de contratos HTTP (BFF/API).
+- Viabilizar rollout progressivo por domínio: Clientes, Fornecedores, Funcionários e Produtos.
+
+### Executar frontend React
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Configuração de endpoint:
+
+```bash
+cp .env.example .env
+```
+
+Depois ajuste `VITE_API_BASE_URL` para o backend alvo.
+
+---
+
 ## Princípios de Engenharia
 
 - **SOLID e Clean Code** como base
