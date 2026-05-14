@@ -16,6 +16,9 @@
 # Local credentials and machine-specific config
 /pass.txt
 
+# Terraform local cache
+/infra/terraform/.terraform/
+
 # OS artifacts
 .DS_Store
 Thumbs.db
