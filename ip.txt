@@ -1,1 +1,1 @@
-jdbc:postgresql://pg-bysbr-demo-modern-ready.postgres.database.azure.com:5432/DB_OTA?sslmode=require
+jdbc:postgresql://pg-bysbr-demo-modern-ready.postgres.database.azure.com:5432/sistemajava?sslmode=require
