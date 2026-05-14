@@ -19,6 +19,10 @@
 
 # Terraform local cache
 /infra/terraform/.terraform/
+/infra/terraform/*.tfvars
+/infra/terraform/tfplan*
+/infra/terraform/terraform.tfstate
+/infra/terraform/terraform.tfstate.backup
 
 # OS artifacts
 .DS_Store
