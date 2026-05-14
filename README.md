@@ -128,6 +128,18 @@ mvn -DskipTests clean package
 mvn spring-boot:run
 ```
 
+5. Build e execução com Docker (com variáveis de ambiente):
+
+```bash
+cp .env.example .env
+# preencha as variáveis de banco no arquivo .env
+
+docker build -t sistema-java-modernizado:local .
+docker run --rm -p 8080:8080 --env-file .env sistema-java-modernizado:local
+```
+
+Se preferir, também é possível passar as variáveis diretamente com `-e SPRING_DATASOURCE_URL=... -e SPRING_DATASOURCE_USERNAME=... -e SPRING_DATASOURCE_PASSWORD=...`.
+
 Observações:
 
 - Backend desacoplado em Spring Boot no pacote `com.elevatebsb.sistemajava`.
