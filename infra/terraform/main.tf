@@ -80,7 +80,7 @@ module "static_web_app" {
   source = "./modules/static_web_app"
 
   resource_group_name = module.resource_group.name
-  location            = module.resource_group.location
+  location            = var.static_web_app_location
   static_web_app_name = local.resolved_static_web_app_name
   sku_tier            = var.static_web_app_sku_tier
   sku_size            = var.static_web_app_sku_size

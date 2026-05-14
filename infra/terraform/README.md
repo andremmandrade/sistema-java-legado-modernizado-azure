@@ -42,6 +42,7 @@ Tambem preencha as variaveis de banco no `terraform.tfvars`:
 - `db_password`
 
 Se quiser usar um nome fixo para o frontend, ajuste `static_web_app_name`.
+Se o seu tenant/assinatura exigir outra regiao suportada, ajuste `static_web_app_location`.
 
 Se `backend_image` ficar vazio, o Terraform monta automaticamente:
 

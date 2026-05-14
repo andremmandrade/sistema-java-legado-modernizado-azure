@@ -52,6 +52,12 @@ variable "static_web_app_name" {
   default     = ""
 }
 
+variable "static_web_app_location" {
+  description = "Regiao suportada para Azure Static Web Apps."
+  type        = string
+  default     = "eastus2"
+}
+
 variable "backend_image" {
   description = "Imagem de container do backend publicada em registry acessivel."
   type        = string
