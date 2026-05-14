@@ -1,16 +1,21 @@
 import { API_BASE_URL } from '../api/http';
+import { Alert, Paper, Stack, Typography } from '@mui/material';
 
 export default function ConexaoPage() {
   return (
-    <section>
-      <h1>Conexao com Backend</h1>
-      <div className="connection-box">
-        <p>Base URL configurada:</p>
-        <code>{API_BASE_URL}</code>
-      </div>
-      <p className="hint">
-        Defina o arquivo .env com VITE_API_BASE_URL para apontar ao backend/BFF.
-      </p>
-    </section>
+    <Stack spacing={2}>
+      <Typography variant="h4">Conexao com Backend</Typography>
+      <Paper variant="outlined" sx={{ p: 2.5, borderRadius: 3 }}>
+        <Typography variant="body2" color="text.secondary">
+          Base URL configurada
+        </Typography>
+        <Typography variant="body1" sx={{ mt: 1, fontFamily: 'monospace' }}>
+          {API_BASE_URL}
+        </Typography>
+      </Paper>
+      <Alert severity="info">
+        Configure VITE_API_BASE_URL no arquivo .env para apontar para seu backend ou BFF.
+      </Alert>
+    </Stack>
   );
 }

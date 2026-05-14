@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import { Card, CardActionArea, CardContent, Stack, Typography } from '@mui/material';
+import Grid from '@mui/material/Grid2';
 
 const cards = [
   { title: 'Clientes', to: '/clientes', text: 'Consulta e cadastro em API dedicada.' },
@@ -9,25 +11,41 @@ const cards = [
 
 export default function DashboardPage() {
   return (
-    <section>
-      <header className="hero">
-        <h1>UI segregada do legado Swing</h1>
-        <p>
-          Esta interface React roda separada do monolito e se conecta por contratos HTTP.
-          O objetivo e habilitar migracao incremental com zero parada.
-        </p>
-      </header>
+    <Stack spacing={3}>
+      <Stack
+        spacing={1}
+        sx={{
+          p: { xs: 2, md: 3 },
+          borderRadius: 3,
+          bgcolor: 'background.paper',
+          border: '1px solid #e2e8f0'
+        }}
+      >
+        <Typography variant="h4">UI segregada do legado Swing</Typography>
+        <Typography color="text.secondary" sx={{ maxWidth: 820 }}>
+          Interface React desacoplada do monolito, com contratos HTTP para migracao incremental.
+          O objetivo e manter continuidade operacional enquanto evoluimos a experiencia de uso.
+        </Typography>
+      </Stack>
 
-      <div className="card-grid">
+      <Grid container spacing={2}>
         {cards.map((card) => (
-          <Link to={card.to} key={card.title} className="card-link">
-            <article className="card">
-              <h2>{card.title}</h2>
-              <p>{card.text}</p>
-            </article>
-          </Link>
+          <Grid key={card.title} size={{ xs: 12, sm: 6, lg: 3 }}>
+            <Card sx={{ height: '100%' }}>
+              <CardActionArea component={Link} to={card.to} sx={{ height: '100%' }}>
+                <CardContent>
+                  <Typography variant="h6" gutterBottom>
+                    {card.title}
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    {card.text}
+                  </Typography>
+                </CardContent>
+              </CardActionArea>
+            </Card>
+          </Grid>
         ))}
-      </div>
-    </section>
+      </Grid>
+    </Stack>
   );
 }

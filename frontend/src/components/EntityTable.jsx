@@ -1,30 +1,47 @@
+import {
+  Paper,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Typography
+} from '@mui/material';
+
 export default function EntityTable({ columns, rows }) {
   return (
-    <div className="table-wrap">
-      <table>
-        <thead>
-          <tr>
+    <TableContainer component={Paper} sx={{ borderRadius: 3 }}>
+      <Table size="medium">
+        <TableHead>
+          <TableRow>
             {columns.map((column) => (
-              <th key={column.key}>{column.label}</th>
+              <TableCell key={column.key} sx={{ fontWeight: 700 }}>
+                {column.label}
+              </TableCell>
             ))}
-          </tr>
-        </thead>
-        <tbody>
+          </TableRow>
+        </TableHead>
+        <TableBody>
           {rows.length === 0 ? (
-            <tr>
-              <td colSpan={columns.length} className="empty-cell">Sem registros</td>
-            </tr>
+            <TableRow>
+              <TableCell colSpan={columns.length}>
+                <Typography variant="body2" color="text.secondary" align="center" sx={{ py: 2 }}>
+                  Sem registros
+                </Typography>
+              </TableCell>
+            </TableRow>
           ) : (
             rows.map((row) => (
-              <tr key={row.id}>
+              <TableRow key={row.id} hover>
                 {columns.map((column) => (
-                  <td key={`${row.id}-${column.key}`}>{row[column.key] ?? '-'}</td>
+                  <TableCell key={`${row.id}-${column.key}`}>{row[column.key] ?? '-'}</TableCell>
                 ))}
-              </tr>
+              </TableRow>
             ))
           )}
-        </tbody>
-      </table>
-    </div>
+        </TableBody>
+      </Table>
+    </TableContainer>
   );
 }
