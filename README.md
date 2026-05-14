@@ -100,6 +100,35 @@ A migração é estruturada em **5 fases progressivas**, com entregas incrementa
 
 ---
 
+## Build e Execução (Maven)
+
+Fluxo padrão de build deste workspace:
+
+1. Compilar e empacotar:
+
+```bash
+mvn clean package
+```
+
+2. Executar o jar gerado (fat jar com dependências):
+
+```bash
+java -jar target/sistema-java-modernizado-1.0.0-SNAPSHOT.jar
+```
+
+3. (Opcional) Rodar sem testes:
+
+```bash
+mvn -DskipTests clean package
+```
+
+Observações:
+
+- O projeto foi migrado para a estrutura Maven padrão (`src/main/java` e `src/main/resources`).
+- O arquivo `build.xml` permanece apenas para referência legada durante transição.
+
+---
+
 ## Princípios de Engenharia
 
 - **SOLID e Clean Code** como base

@@ -1,6 +1,7 @@
 # Build outputs
 /build/
 /dist/
+/target/
 
 # NetBeans private settings
 /nbproject/private/
