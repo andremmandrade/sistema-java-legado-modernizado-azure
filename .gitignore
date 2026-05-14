@@ -7,6 +7,11 @@
 
 # NetBeans private settings
 /nbproject/private/
+/nbproject/
+
+# Legacy Ant artifacts
+/manifest.mf
+/build.xml
 
 # Local credentials and machine-specific config
 /pass.txt

@@ -104,28 +104,34 @@ A migração é estruturada em **5 fases progressivas**, com entregas incrementa
 
 Fluxo padrão de build deste workspace:
 
-1. Compilar e empacotar:
+1. Compilar e empacotar backend Spring Boot:
 
 ```bash
 mvn clean package
 ```
 
-2. Executar o jar gerado (fat jar com dependências):
+2. Executar backend Spring Boot:
 
 ```bash
 java -jar target/sistema-java-modernizado-1.0.0-SNAPSHOT.jar
 ```
 
-3. (Opcional) Rodar sem testes:
+3. (Opcional) Rodar backend sem testes:
 
 ```bash
 mvn -DskipTests clean package
 ```
 
+4. Rodar backend em desenvolvimento:
+
+```bash
+mvn spring-boot:run
+```
+
 Observações:
 
-- O projeto foi migrado para a estrutura Maven padrão (`src/main/java` e `src/main/resources`).
-- O arquivo `build.xml` permanece apenas para referência legada durante transição.
+- Backend desacoplado em Spring Boot no pacote `com.elevatebsb.sistemajava`.
+- Dependências de build do NetBeans/Ant foram removidas do fluxo oficial.
 
 ---
 
