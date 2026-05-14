@@ -1,0 +1,22 @@
+project_name                      = "sistemajava"
+environment                       = "dev"
+location                          = "brazilsouth"
+resource_group_name               = ""
+container_app_environment_name    = ""
+container_app_name                = ""
+acr_name                          = ""
+apim_name                         = ""
+backend_image                     = ""
+backend_target_port               = 8080
+container_app_min_replicas        = 1
+container_app_max_replicas        = 10
+http_concurrency_threshold        = 50
+apim_publisher_name               = "Elevate BSB"
+apim_publisher_email              = "admin@contoso.com"
+apim_sku_name                     = "Developer_1"
+
+tags = {
+  managed_by = "terraform"
+  project    = "sistemajava"
+  env        = "dev"
+}
