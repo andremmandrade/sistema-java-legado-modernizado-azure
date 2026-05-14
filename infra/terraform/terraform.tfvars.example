@@ -6,6 +6,7 @@ container_app_environment_name    = ""
 container_app_name                = ""
 acr_name                          = ""
 apim_name                         = ""
+static_web_app_name               = ""
 backend_image                     = ""
 db_url                            = "jdbc:postgresql://<host>:5432/<database>?sslmode=require"
 db_username                       = "<db-username>"
@@ -17,6 +18,8 @@ http_concurrency_threshold        = 50
 apim_publisher_name               = "Elevate BSB"
 apim_publisher_email              = "admin@contoso.com"
 apim_sku_name                     = "Developer_1"
+static_web_app_sku_tier           = "Free"
+static_web_app_sku_size           = "Free"
 
 tags = {
   managed_by = "terraform"

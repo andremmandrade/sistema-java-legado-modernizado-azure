@@ -42,3 +42,24 @@ output "apim_developer_portal_url" {
   description = "URL do Developer Portal do APIM."
   value       = module.apim.developer_portal_url
 }
+
+output "static_web_app_name" {
+  description = "Nome da Static Web App criada para o frontend."
+  value       = module.static_web_app.name
+}
+
+output "static_web_app_default_host_name" {
+  description = "Hostname padrao da Static Web App."
+  value       = module.static_web_app.default_host_name
+}
+
+output "static_web_app_url" {
+  description = "URL publica da Static Web App."
+  value       = module.static_web_app.url
+}
+
+output "static_web_app_deployment_token" {
+  description = "Deployment token da Static Web App para CI/CD."
+  value       = module.static_web_app.api_key
+  sensitive   = true
+}

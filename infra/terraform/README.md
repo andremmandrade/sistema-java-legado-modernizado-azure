@@ -6,6 +6,7 @@ Esta estrutura cria:
 - Azure Container Registry (ACR)
 - Azure Container Apps Environment + Container App para o backend
 - Azure API Management (Developer SKU)
+- Azure Static Web App para o frontend React
 - APIs registradas no APIM para:
   - `/api/clientes`
   - `/api/fornecedores`
@@ -40,6 +41,8 @@ Tambem preencha as variaveis de banco no `terraform.tfvars`:
 - `db_username`
 - `db_password`
 
+Se quiser usar um nome fixo para o frontend, ajuste `static_web_app_name`.
+
 Se `backend_image` ficar vazio, o Terraform monta automaticamente:
 
 - `<acr_login_server>/sistemajava-backend:latest`
@@ -70,6 +73,14 @@ az acr build \
 ```bash
 terraform apply -auto-approve
 ```
+
+7. Use os outputs da Static Web App para configurar o deploy do frontend:
+
+- `static_web_app_url`
+- `static_web_app_default_host_name`
+- `static_web_app_deployment_token`
+
+O frontend React deve ser buildado com `VITE_API_BASE_URL` apontando para o gateway do APIM antes do deploy.
 
 ## URLs apos o apply
 

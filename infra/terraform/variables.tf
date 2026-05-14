@@ -46,6 +46,12 @@ variable "apim_name" {
   default     = ""
 }
 
+variable "static_web_app_name" {
+  description = "Nome opcional da Azure Static Web App do frontend."
+  type        = string
+  default     = ""
+}
+
 variable "backend_image" {
   description = "Imagem de container do backend publicada em registry acessivel."
   type        = string
@@ -108,6 +114,18 @@ variable "apim_sku_name" {
   description = "SKU do APIM no formato <tier>_<capacity>, ex: Developer_1."
   type        = string
   default     = "Developer_1"
+}
+
+variable "static_web_app_sku_tier" {
+  description = "SKU tier da Static Web App (Free ou Standard)."
+  type        = string
+  default     = "Free"
+}
+
+variable "static_web_app_sku_size" {
+  description = "SKU size da Static Web App (Free ou Standard)."
+  type        = string
+  default     = "Free"
 }
 
 variable "tags" {
