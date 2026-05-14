@@ -171,7 +171,7 @@ Configuração de endpoint:
 cp .env.example .env
 ```
 
-Depois ajuste `VITE_API_BASE_URL` para o backend alvo.
+Depois ajuste `VITE_API_BASE_URL` para o gateway do APIM ou, se estiver localmente, para o backend alvo.
 
 ---
 

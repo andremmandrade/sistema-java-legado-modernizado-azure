@@ -14,7 +14,7 @@ export default function ConexaoPage() {
         </Typography>
       </Paper>
       <Alert severity="info">
-        Configure VITE_API_BASE_URL no arquivo .env para apontar para seu backend ou BFF.
+        Configure VITE_API_BASE_URL no arquivo .env para apontar para o gateway do APIM ou para o backend local.
       </Alert>
     </Stack>
   );
