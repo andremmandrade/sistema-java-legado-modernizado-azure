@@ -34,6 +34,12 @@ cp terraform.tfvars.example terraform.tfvars
 
 3. Ajuste `backend_image` para a imagem real do backend.
 
+Tambem preencha as variaveis de banco no `terraform.tfvars`:
+
+- `db_url`
+- `db_username`
+- `db_password`
+
 Se `backend_image` ficar vazio, o Terraform monta automaticamente:
 
 - `<acr_login_server>/sistemajava-backend:latest`
@@ -80,3 +86,4 @@ Use os outputs:
 - O Developer Portal fica disponivel quando o APIM e criado (Developer SKU).
 - As APIs sao publicadas em um product chamado `backend-product` para facilitar teste no portal.
 - O ACA esta configurado com autoscale HTTP (KEDA) por concorrencia via `http_concurrency_threshold`.
+- A senha do banco e gravada como secret do Container App e referenciada por `SPRING_DATASOURCE_PASSWORD` via `secretRef`.

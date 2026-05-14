@@ -27,6 +27,11 @@ resource "azurerm_container_app" "this" {
     value = var.registry_password
   }
 
+  secret {
+    name  = "db-password"
+    value = var.db_password
+  }
+
   registry {
     server               = var.registry_server
     username             = var.registry_username
@@ -47,6 +52,21 @@ resource "azurerm_container_app" "this" {
       image  = var.backend_image
       cpu    = 0.5
       memory = "1.0Gi"
+
+      env {
+        name  = "SPRING_DATASOURCE_URL"
+        value = var.db_url
+      }
+
+      env {
+        name  = "SPRING_DATASOURCE_USERNAME"
+        value = var.db_username
+      }
+
+      env {
+        name        = "SPRING_DATASOURCE_PASSWORD"
+        secret_name = "db-password"
+      }
     }
   }
 

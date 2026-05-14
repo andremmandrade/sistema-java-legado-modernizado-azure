@@ -52,6 +52,22 @@ variable "backend_image" {
   default     = ""
 }
 
+variable "db_url" {
+  description = "JDBC URL do PostgreSQL para o backend (ex: jdbc:postgresql://host:5432/db?sslmode=require)."
+  type        = string
+}
+
+variable "db_username" {
+  description = "Usuario de conexao do PostgreSQL para o backend."
+  type        = string
+}
+
+variable "db_password" {
+  description = "Senha de conexao do PostgreSQL para o backend."
+  type        = string
+  sensitive   = true
+}
+
 variable "backend_target_port" {
   description = "Porta interna do container backend."
   type        = number

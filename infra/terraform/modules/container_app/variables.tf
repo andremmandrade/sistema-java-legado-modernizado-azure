@@ -59,6 +59,22 @@ variable "registry_password" {
   sensitive   = true
 }
 
+variable "db_url" {
+  description = "JDBC URL do PostgreSQL para a aplicacao."
+  type        = string
+}
+
+variable "db_username" {
+  description = "Usuario de conexao ao PostgreSQL para a aplicacao."
+  type        = string
+}
+
+variable "db_password" {
+  description = "Senha de conexao ao PostgreSQL para a aplicacao."
+  type        = string
+  sensitive   = true
+}
+
 variable "tags" {
   description = "Tags comuns dos recursos."
   type        = map(string)

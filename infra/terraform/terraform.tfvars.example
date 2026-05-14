@@ -7,6 +7,9 @@ container_app_name                = ""
 acr_name                          = ""
 apim_name                         = ""
 backend_image                     = ""
+db_url                            = "jdbc:postgresql://<host>:5432/<database>?sslmode=require"
+db_username                       = "<db-username>"
+db_password                       = "<db-password>"
 backend_target_port               = 8080
 container_app_min_replicas        = 1
 container_app_max_replicas        = 10

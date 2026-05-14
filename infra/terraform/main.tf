@@ -54,6 +54,9 @@ module "container_app" {
   registry_server                = module.acr.login_server
   registry_username              = module.acr.admin_username
   registry_password              = module.acr.admin_password
+  db_url                         = var.db_url
+  db_username                    = var.db_username
+  db_password                    = var.db_password
   tags                           = var.tags
 }
 
