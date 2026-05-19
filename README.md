@@ -2,6 +2,8 @@
 
 > **Workspace de modernização do sistema legado Java.** Este repositório contém toda a documentação, planejamento arquitetural, skills de execução e instruções de engenharia para a migração do monolito para uma arquitetura de microserviços moderna na Azure.
 
+Em poucas horas de trabalho guiado por GitHub Copilot, esta base saiu de um sistema extremamente legado, com acesso direto ao banco, vulnerabilidades críticas e antipatterns espalhados, para uma solução moderna, robusta, segura e escalável. O resultado é uma plataforma alinhada aos pilares do Azure Well-Architected Framework, pronta para evoluir com confiança em cloud.
+
 ---
 
 ## Visão Executiva
@@ -102,43 +104,7 @@ A migração é estruturada em **5 fases progressivas**, com entregas incrementa
 
 ## Build e Execução (Maven)
 
-Fluxo padrão de build deste workspace:
-
-1. Compilar e empacotar backend Spring Boot:
-
-```bash
-mvn clean package
-```
-
-2. Executar backend Spring Boot:
-
-```bash
-java -jar target/sistema-java-modernizado-1.0.0-SNAPSHOT.jar
-```
-
-3. (Opcional) Rodar backend sem testes:
-
-```bash
-mvn -DskipTests clean package
-```
-
-4. Rodar backend em desenvolvimento:
-
-```bash
-mvn spring-boot:run
-```
-
-5. Build e execução com Docker (com variáveis de ambiente):
-
-```bash
-cp .env.example .env
-# preencha as variáveis de banco no arquivo .env
-
-docker build -t sistema-java-modernizado:local .
-docker run --rm -p 8080:8080 --env-file .env sistema-java-modernizado:local
-```
-
-Se preferir, também é possível passar as variáveis diretamente com `-e SPRING_DATASOURCE_URL=... -e SPRING_DATASOURCE_USERNAME=... -e SPRING_DATASOURCE_PASSWORD=...`.
+Os comandos operacionais foram movidos para [COMANDOS-DE-EXECUCAO.md](COMANDOS-DE-EXECUCAO.md).
 
 Observações:
 
@@ -157,21 +123,7 @@ A camada de interface foi segregada para um frontend web dedicado em `frontend/`
 - Trocar acesso direto a DAO por consumo de contratos HTTP (BFF/API).
 - Viabilizar rollout progressivo por domínio: Clientes, Fornecedores, Funcionários e Produtos.
 
-### Executar frontend React
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Configuração de endpoint:
-
-```bash
-cp .env.example .env
-```
-
-Depois ajuste `VITE_API_BASE_URL` para o gateway do APIM ou, se estiver localmente, para o backend alvo.
+Os comandos de execução do frontend também foram movidos para [COMANDOS-DE-EXECUCAO.md](COMANDOS-DE-EXECUCAO.md).
 
 ---
 
