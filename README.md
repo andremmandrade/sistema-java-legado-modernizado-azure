@@ -24,11 +24,18 @@ A migração é estruturada em **5 fases progressivas**, com entregas incrementa
 
 | Fase | Descrição | Status |
 |------|-----------|--------|
-| Fase 1 | Security Hardening | 🔲 Aguardando |
-| Fase 2 | Spring Boot Migration | 🔲 Aguardando |
-| Fase 3 | Containerização & Observabilidade | 🔲 Aguardando |
-| Fase 4 | IaC & CI/CD | 🔲 Aguardando |
-| Fase 5 | Frontend & Integração | 🔲 Aguardando |
+| Fase 1 | Security Hardening | 🟨 Em andamento: credenciais externalizadas, segredos do Container App e base de acesso ao banco ajustados |
+| Fase 2 | Spring Boot Migration | 🟨 Em andamento: backend modernizado em Spring Boot, ainda com ajustes de domínio e consolidação de contrato |
+| Fase 3 | Containerização & Observabilidade | 🟨 Em andamento: Docker multi-stage, health endpoints e base de observabilidade/containerização preparados |
+| Fase 4 | IaC & CI/CD | 🟨 Em andamento: infraestrutura em Terraform com RG, ACR, Container App, APIM e Static Web App |
+| Fase 5 | Frontend & Integração | 🟨 Em andamento: SPA React, integração com APIM e hospedagem em Static Web Apps já provisionadas |
+
+### Progresso Atual
+
+- O backend já roda em Spring Boot 3.x com PostgreSQL e está pronto para ser publicado em container.
+- A infraestrutura Azure do ambiente `dev` já provisiona backend, APIM e frontend.
+- O frontend React já consome a API via APIM e está hospedado em Azure Static Web Apps.
+- O trabalho agora está focado em fechar os últimos itens de hardening, observabilidade e automação de entrega.
 
 ---
 
