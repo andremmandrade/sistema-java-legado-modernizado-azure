@@ -2,6 +2,10 @@
 
 > **Workspace de modernização do sistema legado Java.** Este repositório contém toda a documentação, planejamento arquitetural, skills de execução e instruções de engenharia para a migração do monolito para uma arquitetura de microserviços moderna na Azure.
 
+Em poucas horas de trabalho guiado por GitHub Copilot, esta base saiu de um sistema extremamente legado, com acesso direto ao banco, vulnerabilidades críticas e antipatterns espalhados, para uma solução moderna, robusta, segura e escalável. O resultado é uma plataforma alinhada aos pilares do Azure Well-Architected Framework, pronta para evoluir com confiança em cloud.
+
+A modernização tomou como referência o repositório público legado original: [Otavio15/SISTEMA-JAVA](https://github.com/Otavio15/SISTEMA-JAVA).
+
 ---
 
 ## Visão Executiva
@@ -22,11 +26,18 @@ A migração é estruturada em **5 fases progressivas**, com entregas incrementa
 
 | Fase | Descrição | Status |
 |------|-----------|--------|
-| Fase 1 | Security Hardening | 🔲 Aguardando |
-| Fase 2 | Spring Boot Migration | 🔲 Aguardando |
-| Fase 3 | Containerização & Observabilidade | 🔲 Aguardando |
-| Fase 4 | IaC & CI/CD | 🔲 Aguardando |
-| Fase 5 | Frontend & Integração | 🔲 Aguardando |
+| Fase 1 | Security Hardening | 🟨 Em andamento: credenciais externalizadas, segredos do Container App e base de acesso ao banco ajustados |
+| Fase 2 | Spring Boot Migration | 🟨 Em andamento: backend modernizado em Spring Boot, ainda com ajustes de domínio e consolidação de contrato |
+| Fase 3 | Containerização & Observabilidade | 🟨 Em andamento: Docker multi-stage, health endpoints e base de observabilidade/containerização preparados |
+| Fase 4 | IaC & CI/CD | 🟨 Em andamento: infraestrutura em Terraform com RG, ACR, Container App, APIM e Static Web App |
+| Fase 5 | Frontend & Integração | 🟨 Em andamento: SPA React, integração com APIM e hospedagem em Static Web Apps já provisionadas |
+
+### Progresso Atual
+
+- O backend já roda em Spring Boot 3.x com PostgreSQL e está pronto para ser publicado em container.
+- A infraestrutura Azure do ambiente `dev` já provisiona backend, APIM e frontend.
+- O frontend React já consome a API via APIM e está hospedado em Azure Static Web Apps.
+- O trabalho agora está focado em fechar os últimos itens de hardening, observabilidade e automação de entrega.
 
 ---
 
@@ -97,6 +108,31 @@ A migração é estruturada em **5 fases progressivas**, com entregas incrementa
 | Segredos | Azure Key Vault |
 | CI/CD | GitHub Actions |
 | IaC | Bicep |
+
+---
+
+## Build e Execução (Maven)
+
+Os comandos operacionais foram movidos para [COMANDOS-DE-EXECUCAO.md](COMANDOS-DE-EXECUCAO.md).
+
+Observações:
+
+- Backend desacoplado em Spring Boot no pacote `com.elevatebsb.sistemajava`.
+- Dependências de build do NetBeans/Ant foram removidas do fluxo oficial.
+
+---
+
+## Segregação da UI (Swing -> React)
+
+A camada de interface foi segregada para um frontend web dedicado em `frontend/`, desacoplado do código Swing.
+
+### Objetivo
+
+- Permitir migração incremental das telas sem bloquear evolução do backend.
+- Trocar acesso direto a DAO por consumo de contratos HTTP (BFF/API).
+- Viabilizar rollout progressivo por domínio: Clientes, Fornecedores, Funcionários e Produtos.
+
+Os comandos de execução do frontend também foram movidos para [COMANDOS-DE-EXECUCAO.md](COMANDOS-DE-EXECUCAO.md).
 
 ---
 

@@ -1,0 +1,17 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "maven-build-verify",
+			"type": "shell",
+			"command": "mvn",
+			"args": [
+				"-DskipTests",
+				"clean",
+				"package"
+			],
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}

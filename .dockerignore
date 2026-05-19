@@ -1,0 +1,15 @@
+.git
+.gitignore
+.vscode
+.idea
+**/.DS_Store
+
+frontend
+infra/terraform/.terraform
+infra/terraform/.terraform.lock.hcl
+
+target
+**/target
+
+README.md
+docs
