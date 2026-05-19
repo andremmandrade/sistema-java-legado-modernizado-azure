@@ -4,6 +4,8 @@
 
 Em poucas horas de trabalho guiado por GitHub Copilot, esta base saiu de um sistema extremamente legado, com acesso direto ao banco, vulnerabilidades críticas e antipatterns espalhados, para uma solução moderna, robusta, segura e escalável. O resultado é uma plataforma alinhada aos pilares do Azure Well-Architected Framework, pronta para evoluir com confiança em cloud.
 
+A modernização tomou como referência o repositório público legado original: [Otavio15/SISTEMA-JAVA](https://github.com/Otavio15/SISTEMA-JAVA).
+
 ---
 
 ## Visão Executiva
